@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>Soluto</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong><img src="icon-192.png" alt="">Soluto</strong>
+  <nav>
+    <button id="mChat" class="on">Chat</button>
+    <button id="mAgent">Agente</button>
+  </nav>
+  <button id="bPanel" aria-label="Tarefas e notas">☰</button>
+  <button id="bConfig" aria-label="Configurações">⚙</button>
+</header>
+<main id="msgs"></main>
+<form id="form">
+  <button type="button" id="mic" aria-label="Falar">🎤</button>
+  <textarea id="input" rows="1" placeholder="Peça algo ao Soluto"></textarea>
+  <button id="send" aria-label="Enviar">➤</button>
+</form>
+
+<dialog id="config">
+  <h2>Configurações</h2>
+  <label>Chave da API do Gemini
+    <input id="key" type="password" autocomplete="off">
+  </label>
+  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Criar chave no Google AI Studio</a>
+  <label>Modelo
+    <input id="model">
+  </label>
+  <label class="row"><input id="speak" type="checkbox"> Ler respostas em voz alta</label>
+  <button id="clear" type="button">Apagar conversas</button>
+  <button id="save" type="button" class="primary">Salvar</button>
+</dialog>
+
+<dialog id="panel">
+  <div id="lists"></div>
+  <button id="close" type="button" class="primary">Fechar</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

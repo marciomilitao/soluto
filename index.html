@@ -11,13 +11,23 @@
 </head>
 <body>
 <header>
-  <strong><img src="icon-192.png" alt="">Soluto</strong>
-  <nav>
-    <button id="mChat" class="on">Chat</button>
-    <button id="mAgent">Agente</button>
-  </nav>
-  <button id="bPanel" aria-label="Tarefas e notas">☰</button>
-  <button id="bConfig" aria-label="Configurações">⚙</button>
+  <div class="row1">
+    <strong><img src="icon-192.png" alt="">Soluto</strong>
+    <span id="today" title="Tokens gastos hoje, somando todas as IAs">⚡ 0</span>
+    <button id="bPanel" aria-label="Tarefas, notas e tokens">☰</button>
+    <button id="bConfig" aria-label="Configurações">⚙</button>
+  </div>
+  <div class="row2">
+    <nav>
+      <button id="mChat" class="on">Chat</button>
+      <button id="mAgent">Agente</button>
+    </nav>
+    <select id="provider" aria-label="Escolher a IA">
+      <option value="gemini">Gemini</option>
+      <option value="groq">Groq</option>
+      <option value="openrouter">OpenRouter</option>
+    </select>
+  </div>
 </header>
 <main id="msgs"></main>
 <form id="form">
@@ -28,13 +38,41 @@
 
 <dialog id="config">
   <h2>Configurações</h2>
-  <label>Chave da API do Gemini
-    <input id="key" type="password" autocomplete="off">
-  </label>
-  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Criar chave no Google AI Studio</a>
-  <label>Modelo
-    <input id="model">
-  </label>
+  <p class="hint">Cada IA tem a própria chave gratuita. As chaves ficam só neste aparelho, nunca no código.</p>
+
+  <fieldset>
+    <legend>Gemini (Chat, Agente e pesquisa)</legend>
+    <label>Chave da API
+      <input id="key-gemini" type="password" autocomplete="off">
+    </label>
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Criar chave no Google AI Studio</a>
+    <label>Modelo
+      <input id="model-gemini">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Groq (Chat e Agente)</legend>
+    <label>Chave da API
+      <input id="key-groq" type="password" autocomplete="off">
+    </label>
+    <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Criar chave no Groq</a>
+    <label>Modelo
+      <input id="model-groq">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>OpenRouter (só Chat nesta versão)</legend>
+    <label>Chave da API
+      <input id="key-openrouter" type="password" autocomplete="off">
+    </label>
+    <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Criar chave no OpenRouter</a>
+    <label>Modelo
+      <input id="model-openrouter">
+    </label>
+  </fieldset>
+
   <label class="row"><input id="speak" type="checkbox"> Ler respostas em voz alta</label>
   <button id="clear" type="button">Apagar conversas</button>
   <button id="save" type="button" class="primary">Salvar</button>
